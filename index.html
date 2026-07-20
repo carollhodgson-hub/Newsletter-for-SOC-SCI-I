@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Canvas Blueprint Guidelines</title>
+
+<style>
+:root {
+    --navy: #173b57;
+    --blue: #287d9b;
+    --green: #39735b;
+    --sage: #eaf6ec;
+    --coral: #e86f5b;
+    --red-dark: #8c3525;
+    --cream: #fffaf0;
+    --ink: #24343e;
+    --muted: #5d6f78;
+    --white: #ffffff;
+    --shadow: 0 12px 30px rgba(23, 59, 87, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at top left, #e6f5fa, transparent 35%),
+        linear-gradient(180deg, #f7fbfd, #fffaf1);
+    color: var(--ink);
+    font-family: Arial, "Segoe UI", sans-serif;
+    line-height: 1.65;
+}
+
+/* HEADER */
+
+.hero {
+    background:
+        linear-gradient(120deg, rgba(19, 57, 82, 0.98), rgba(40, 125, 155, 0.9));
+    color: white;
+    padding: 70px 6%;
+    text-align: center;
+    border-bottom: 8px solid #f0b85a;
+}
+
+.hero-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 78px;
+    height: 78px;
+    margin-bottom: 15px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 2.6rem;
+}
+
+.hero h1 {
+    max-width: 900px;
+    margin: 0 auto 15px;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    line-height: 1.05;
+}
+
+.hero p {
+    max-width: 800px;
+    margin: auto;
+    font-size: 1.18rem;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    overflow-x: auto;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #d6e4e9;
+    box-shadow: 0 4px 16px rgba(23, 59, 87, 0.08);
+}
+
+.navigation a,
+.navigation button {
+    flex: 0 0 auto;
+    padding: 9px 15px;
+    border: 0;
+    border-radius: 999px;
+    background: #edf5f7;
+    color: var(--navy);
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.navigation button {
+    background: var(--green);
+    color: white;
+}
+
+/* MAIN LAYOUT */
+
+main {
+    width: min(1050px, 92%);
+    margin: 45px auto 70px;
+}
+
+.section {
+    margin: 45px 0;
+    scroll-margin-top: 90px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.section-badge {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    background: var(--navy);
+    color: white;
+    font-size: 2rem;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    line-height: 1.15;
+}
+
+.section-heading p {
+    margin: 5px 0 0;
+    color: var(--muted);
+}
+
+/* INTRODUCTION */
+
+.introduction {
+    padding: 28px;
+    border: 1px solid #dce8ec;
+    border-left: 8px solid var(--blue);
+    border-radius: 22px;
+    background: white;
+    box-shadow: var(--shadow);
+    font-size: 1.08rem;
+}
+
+/* PROTECTED MODULES */
+
+.warning-panel {
+    padding: clamp(23px, 4vw, 36px);
+    border: 3px solid var(--coral);
+    border-radius: 24px;
+    background: linear-gradient(135deg, #fff2ef, white);
+    box-shadow: var(--shadow);
+}
+
+.warning-panel h3 {
+    margin-top: 0;
+    color: var(--red-dark);
+    font-size: 1.55rem;
+}
+
+.protected-list {
+    margin: 22px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.protected-list li {
+    position: relative;
+    margin: 11px 0;
+    padding: 15px 18px 15px 55px;
+    border: 1px solid #efc1b7;
+    border-radius: 14px;
+    background: white;
+    color: var(--navy);
+    font-size: 1.08rem;
+    font-weight: bold;
+}
+
+.protected-list li::before {
+    content: "🔒";
+    position: absolute;
+    top: 11px;
+    left: 17px;
+    font-size: 1.35rem;
+}
+
+.do-not-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.do-not-item {
+    padding: 16px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #efc1b7;
+    text-align: center;
+    font-weight: bold;
+}
+
+.do-not-icon {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 1.6rem;
+}
+
+/* EVA WARNING */
+
+.eva-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 18px;
+    background: var(--red-dark);
+    color: white;
+    box-shadow: 0 10px 24px rgba(140, 53, 37, 0.24);
+}
+
+.eva-warning-icon {
+    flex: 0 0 auto;
+    font-size: 2.3rem;
+    line-height: 1;
+}
+
+.eva-warning h3 {
+    margin: 0 0 6px;
+    color: white;
+    font-size: 1.35rem;
+}
+
+.eva-warning p {
+    margin: 0;
+}
+
+/* ALLOWED CHANGES */
+
+.allowed-panel {
+    padding: clamp(23px, 4vw, 34px);
+    border: 2px solid #9bc5a6;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--sage), white);
+    box-shadow: var(--shadow);
+}
+
+.allowed-panel h3 {
+    margin-top: 0;
+    color: var(--green);
+    font-size: 1.55rem;
+}
+
+.allowed-list {
+    margin: 18px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.allowed-list li {
+    position: relative;
+    padding: 9px 0 9px 38px;
+    border-bottom: 1px dashed #b7d4bd;
+}
+
+.allowed-list li:last-child {
+    border-bottom: 0;
+}
+
+.allowed-list li::before {
+    content: "✓";
+    position: absolute;
+    top: 7px;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-weight: bold;
+}
+
+.keep-content {
+    margin-top: 20px;
+    padding: 17px 19px;
+    border-radius: 14px;
+    background: white;
+    border-left: 6px solid var(--green);
+}
+
+/* SCREENSHOT */
+
+.blueprint-image {
+    overflow: hidden;
+    margin: 0;
+    border: 1px solid #dce8ec;
+    border-radius: 24px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.blueprint-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.blueprint-image figcaption {
+    padding: 15px 20px;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* FINAL REMINDER */
+
+.final-reminder {
+    padding: 30px;
+    border-radius: 24px;
+    background: linear-gradient(120deg, var(--navy), #286d7d);
+    color: white;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.final-reminder h2 {
+    margin-top: 0;
+    color: white;
+}
+
+.final-reminder p {
+    max-width: 780px;
+    margin: auto;
+    font-size: 1.08rem;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 6%;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+}
+
+footer p {
+    max-width: 750px;
+    margin: 8px auto;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .do-not-list {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .eva-warning {
+        flex-direction: column;
+    }
+}
+
+/* PRINTING */
+
+@media print {
+    .navigation {
+        display: none;
+    }
+
+    body {
+        background: white;
+    }
+
+    .warning-panel,
+    .allowed-panel,
+    .blueprint-image,
+    .final-reminder {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+    <div class="hero-icon">🔒</div>
+
+    <h1>Canvas Blueprint Guidelines</h1>
+
+    <p>
+        What faculty may personalize—and which required course elements
+        must remain exactly as provided.
+    </p>
+</header>
+
+<nav class="navigation" aria-label="Page navigation">
+    <a href="#protected">Protected Modules</a>
+    <a href="#eva">EVA Warning</a>
+    <a href="#welcome">Welcome Personalization</a>
+    <a href="#example">View Screenshot</a>
+
+    <button type="button" onclick="window.print()">
+        🖨️ Print or Save PDF
+    </button>
+</nav>
+
+<main>
+
+    <section class="section">
+        <div class="introduction">
+            <strong>Why do we use Blueprints?</strong>
+
+            <p>
+                Canvas Blueprints help ensure that students receive the same
+                essential directions, course information, support resources,
+                and required activities across all sections.
+            </p>
+
+            <p>
+                Faculty still have opportunities to personalize their courses,
+                but required Blueprint content must remain in place.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" id="protected">
+
+        <div class="section-heading">
+            <div class="section-badge">🔒</div>
+
+            <div>
+                <h2>Required Modules That Must Stay in Place</h2>
+
+                <p>
+                    These modules and their required content are protected.
+                </p>
+            </div>
+        </div>
+
+        <div class="warning-panel">
+
+            <h3>🚫 Do Not Move, Delete, Rename, or Change</h3>
+
+            <p>
+                The following required Blueprint modules must remain in their
+                original location and retain all of their required content:
+            </p>
+
+            <ul class="protected-list">
+                <li>Start Here</li>
+                <li>Course Information</li>
+                <li>Getting Help and Support</li>
+            </ul>
+
+            <p>
+                Please do not reorganize these modules, remove individual
+                pages, rename items, or replace the required information with
+                different content.
+            </p>
+
+            <div class="do-not-list">
+
+                <div class="do-not-item">
+                    <span class="do-not-icon">↕️</span>
+                    Do Not Move
+                </div>
+
+                <div class="do-not-item">
+                    <span class="do-not-icon">🗑️</span>
+                    Do Not Delete
+                </div>
+
+                <div class="do-not-item">
+                    <span class="do-not-icon">✏️</span>
+                    Do Not Rename or Change
+                </div>
+
+            </div>
+
+            <div class="eva-warning" id="eva">
+
+                <div class="eva-warning-icon" aria-hidden="true">
+                    ⚠️
+                </div>
+
+                <div>
+                    <h3>The EVA Must Not Be Changed in Any Way</h3>
+
+                    <p>
+                        Do not edit, move, rename, replace, delete, or alter the
+                        EVA instructions, requirements, or activity. The
+                        required EVA must remain exactly as provided in the
+                        Blueprint.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section" id="welcome">
+
+        <div class="section-heading">
+            <div class="section-badge">👋</div>
+
+            <div>
+                <h2>What You May Personalize</h2>
+
+                <p>
+                    Faculty personality and connection are still encouraged.
+                </p>
+            </div>
+        </div>
+
+        <div class="allowed-panel">
+
+            <h3>✅ You May Personalize the Welcome</h3>
+
+            <p>
+                You are welcome to add information that introduces you to your
+                students and helps them feel connected to the course.
+            </p>
+
+            <ul class="allowed-list">
+                <li>Your photograph</li>
+                <li>A personal introduction</li>
+                <li>Your preferred contact methods</li>
+                <li>A welcome video</li>
+                <li>Discipline-specific encouragement</li>
+                <li>Additional helpful information for your students</li>
+            </ul>
+
+            <div class="keep-content">
+                <strong>Please add to the Welcome rather than replacing it.</strong>
+
+                <br>
+
+                Faculty may personalize the Welcome as long as none of the
+                existing required content is removed.
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section" id="example">
+
+        <div class="section-heading">
+            <div class="section-badge">🖥️</div>
+
+            <div>
+                <h2>Blueprint Module Example</h2>
+
+                <p>
+                    Use this image as a visual reminder of the protected areas.
+                </p>
+            </div>
+        </div>
+
+        <figure class="blueprint-image">
+
+            <img
+                src="https://i.imgur.com/GDqO9G3.png"
+                alt="Canvas module list showing the required Blueprint modules that faculty should not move, delete, rename, or change"
+            >
+
+            <figcaption>
+                Keep these required Blueprint modules and their contents in
+                their original locations.
+            </figcaption>
+
+        </figure>
+    </section>
+
+    <section class="section">
+
+        <div class="final-reminder">
+            <h2>Shared Foundation, Personalized Teaching</h2>
+
+            <p>
+                The Blueprint provides the required foundation. Faculty may
+                build upon that foundation with additional resources,
+                discipline-specific examples, and their own welcoming presence
+                without removing or altering required content.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p><strong>Social Sciences Faculty Resource</strong></p>
+
+    <p>
+        When you are unsure whether a Blueprint item may be changed,
+        please ask the discipline chair before making the change.
+    </p>
+</footer>
+
+</body>
+</html>
